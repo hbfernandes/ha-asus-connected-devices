@@ -69,32 +69,22 @@ pip install -r requirements.txt
 
 ### Usage
 
-List online devices:
-
-```bash
-python connected_devices.py 192.168.1.1 list --username admin --password YOUR_PASSWORD
-```
-
-Check specific MAC addresses:
-
-```bash
-python connected_devices.py 192.168.1.1 check --mac aa:bb:cc:dd:ee:ff --mac 11:22:33:44:55:66 --username admin --password YOUR_PASSWORD
-```
-
-Use HTTP instead of HTTPS (or specify a custom port):
-
-```bash
-python connected_devices.py 192.168.1.1 list --protocol http --port 80 --username admin --password YOUR_PASSWORD
-```
-
-Using a local `.env` file (automatically loaded, ignored by git):
+Using a local `.env` file (recommended — automatically loaded, ignored by git):
 
 ```bash
 cp .env.example .env
 # Edit .env with your ASUS_HOST, ASUS_USERNAME, ASUS_PASSWORD, etc.
-python connected_devices.py list
-python connected_devices.py check --mac aa:bb:cc:dd:ee:ff
+python connected_devices.py                                  # defaults to list
+python connected_devices.py check aa:bb:cc:dd:ee:ff
 python connected_devices.py raw
+```
+
+With explicit CLI flags:
+
+```bash
+python connected_devices.py list --host 192.168.1.1 --username admin --password YOUR_PASSWORD
+python connected_devices.py check aa:bb:cc:dd:ee:ff 11:22:33:44:55:66 --host 192.168.1.1 --username admin --password YOUR_PASSWORD
+python connected_devices.py list --host 192.168.1.1 --protocol http --port 80 --username admin --password YOUR_PASSWORD
 ```
 
 Or using exported environment variables:
@@ -103,5 +93,5 @@ Or using exported environment variables:
 export ASUS_HOST=192.168.1.1
 export ASUS_USERNAME=admin
 export ASUS_PASSWORD=YOUR_PASSWORD
-python connected_devices.py list
+python connected_devices.py
 ```

@@ -60,11 +60,19 @@ def build_parser() -> argparse.ArgumentParser:
         description="List or check connected devices on an ASUS router via HTTP/HTTPS."
     )
     parser.add_argument(
-        "target",
-        nargs="+",
-        help="Either '<host> <action>' or '<action>' (when ASUS_HOST/--host is set). Actions: list, check, raw.",
+        "action",
+        nargs="?",
+        choices=ACTIONS,
+        default="list",
+        help="Action to perform: list (default), check, or raw",
     )
     parser.add_argument(
+        "macs",
+        nargs="*",
+        help="MAC addresses to check (used with 'check')",
+    )
+    parser.add_argument(
+        "-H",
         "--host",
         default=None,
         help="Router IP address or hostname (or set ASUS_HOST in .env)",
@@ -95,7 +103,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--mac",
         action="append",
         default=[],
-        help="MAC address to check (repeatable, used with 'check')",
+        help="MAC address to check (repeatable, alternative to positional MACs)",
     )
     parser.add_argument(
         "--env-file",
@@ -111,17 +119,8 @@ def resolve_args(parser: argparse.ArgumentParser, argv: list[str] | None = None)
     args = parser.parse_args(argv)
     load_dotenv(args.env_file)
 
-    if len(args.target) == 1 and args.target[0] in ACTIONS:
-        args.action = args.target[0]
-        args.host = args.host or os.environ.get("ASUS_HOST", "")
-    elif len(args.target) == 2 and args.target[1] in ACTIONS:
-        args.host = args.host or args.target[0]
-        args.action = args.target[1]
-    else:
-        parser.error(
-            f"Expected '<host> <action>' or '<action>' where action is one of {', '.join(ACTIONS)}."
-        )
-
+    args.host = args.host or os.environ.get("ASUS_HOST", "")
+    args.mac = [*args.mac, *args.macs]
     args.username = args.username if args.username is not None else os.environ.get("ASUS_USERNAME", "")
     args.password = args.password if args.password is not None else os.environ.get("ASUS_PASSWORD", "")
     args.protocol = args.protocol or os.environ.get("ASUS_PROTOCOL", "https").lower()
@@ -146,7 +145,7 @@ def _serialize_client(mac: str, dev: Any) -> dict[str, Any]:
 async def run(args: argparse.Namespace) -> int:
     if not args.host:
         print(
-            "Error: provide a router host argument, --host, or set ASUS_HOST in .env.",
+            "Error: provide --host or set ASUS_HOST in .env.",
             file=sys.stderr,
         )
         return 2

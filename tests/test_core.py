@@ -217,7 +217,7 @@ class TestDotenvSupport(unittest.TestCase):
                 )
                 parser = connected_devices.build_parser()
                 args = connected_devices.resolve_args(
-                    parser, ["list", "--env-file", str(env_file)]
+                    parser, ["--env-file", str(env_file)]
                 )
                 self.assertEqual(args.host, "192.168.50.1")
                 self.assertEqual(args.action, "list")
@@ -225,6 +225,15 @@ class TestDotenvSupport(unittest.TestCase):
                 self.assertEqual(args.password, "secret=pass")
                 self.assertEqual(args.protocol, "http")
                 self.assertEqual(args.port, 8080)
+
+                check_args = connected_devices.resolve_args(
+                    parser,
+                    ["check", "aa:bb:cc:dd:ee:ff", "11:22:33:44:55:66", "--env-file", str(env_file)],
+                )
+                self.assertEqual(check_args.action, "check")
+                self.assertEqual(
+                    check_args.mac, ["aa:bb:cc:dd:ee:ff", "11:22:33:44:55:66"]
+                )
         finally:
             for k in env_keys:
                 os.environ.pop(k, None)
