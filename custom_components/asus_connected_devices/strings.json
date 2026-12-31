@@ -1,0 +1,55 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to ASUS router",
+        "description": "Enter your ASUS router connection details.",
+        "data": {
+          "host": "Host",
+          "username": "Username",
+          "password": "Password",
+          "protocol": "Protocol",
+          "port": "Port (optional)"
+        }
+      },
+      "devices": {
+        "title": "Select devices to track",
+        "description": "Pick connected devices to track as presence entities. You can also enter MAC addresses for devices that are currently offline.",
+        "data": {
+          "tracked_devices": "Connected devices",
+          "manual_macs": "Additional MAC addresses (optional, comma or newline separated)",
+          "update_interval": "Update interval (seconds)",
+          "consider_home": "Consider home grace period (seconds)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to the router.",
+      "invalid_auth": "Authentication failed.",
+      "invalid_mac": "One or more entered MAC addresses are invalid (expected format AA:BB:CC:DD:EE:FF).",
+      "no_devices_selected": "Select at least one device or enter at least one MAC address.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "Router is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configure ASUS Connected Devices",
+        "description": "Add or remove tracked devices and adjust polling intervals.",
+        "data": {
+          "tracked_devices": "Tracked devices",
+          "manual_macs": "Additional MAC addresses (optional, comma or newline separated)",
+          "update_interval": "Update interval (seconds)",
+          "consider_home": "Consider home grace period (seconds)"
+        }
+      }
+    },
+    "error": {
+      "invalid_mac": "One or more entered MAC addresses are invalid (expected format AA:BB:CC:DD:EE:FF).",
+      "no_devices_selected": "Select at least one device or enter at least one MAC address."
+    }
+  }
+}

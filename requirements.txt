@@ -1,0 +1,2 @@
+asusrouter==1.21.4
+aiohttp>=3.9.0
